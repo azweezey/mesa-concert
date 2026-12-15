@@ -35,6 +35,40 @@
 </script>
 </head>
 <body>
+<div id="loaderr" style="display:none;position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:50;max-width:90vw;padding:14px 20px;background:#2a0d0d;border:2px solid #f5c56b;color:#f5f0e8;font:16px/1.4 system-ui,sans-serif;white-space:pre-wrap"></div>
+<script>
+// Non-module watchdog: runs even if ES modules / import maps fail, and shows problems on screen.
+(function () {
+  var box = document.getElementById('loaderr');
+  var hadError = false;
+  function show(msg, isError) {
+    if (hadError && !isError) return;
+    if (isError) hadError = true;
+    box.style.display = 'block';
+    box.textContent = msg;
+  }
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t !== window && (t.src || t.href)) {
+      show('Could not load: ' + (t.src || t.href), true);
+    } else {
+      show('Load error: ' + (e.message || 'unknown') + (e.filename ? '\n' + e.filename + ':' + e.lineno : ''), true);
+    }
+  }, true);
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason;
+    show('Load error: ' + (r && r.message ? r.message : String(r)), true);
+  });
+  if (!('noModule' in HTMLScriptElement.prototype)) {
+    show('This browser does not support JavaScript modules, so the venue cannot start.', true);
+  }
+  setTimeout(function () {
+    if (!window.__venueLoaded) {
+      show('Still loading after 15 seconds. Check the internet connection and reload the page. If it keeps happening, screenshot this screen.', false);
+    }
+  }, 15000);
+})();
+</script>
 <div id="overlay">
   <div class="card">
     <h1>MESA NIGHTS</h1>

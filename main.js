@@ -5,8 +5,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // ---------- config ----------
-const SHOW_VIDEO = 'media/show.mp4';   // <- swap the concert video here (H.264 MP4 with audio)
-const SHOW_POSTER = '';                // optional still image shown before the video starts
+const SHOW_VIDEO = 'media/stage.mp4';    // <- swap the concert video here (H.264 MP4 with audio)
+const SHOW_POSTER = 'media/stage-poster.jpg'; // optional still shown on the screen before playback ('' = none)
 
 const NIGHT = 0x050814, CREAM = 0xf5f0e8, GOLD = 0xf5c56b;
 
@@ -141,6 +141,24 @@ const arc = SCREEN_W / CURVE_R;
 const screenGeo = new THREE.CylinderGeometry(CURVE_R, CURVE_R, SCREEN_H, 32, 1, true, -arc / 2, arc);
 screenGeo.computeVertexNormals();
 const screen = new THREE.Mesh(screenGeo, new THREE.MeshBasicMaterial({ map: videoTex }));
+// poster still on the screen until the video actually starts rendering frames
+if (SHOW_POSTER) {
+  new THREE.TextureLoader().load(SHOW_POSTER, (t) => {
+    t.colorSpace = THREE.SRGBColorSpace;
+    if (video.paused && video.currentTime === 0) {
+      screen.material.map = t;
+      screen.material.needsUpdate = true;
+    }
+  });
+}
+function showVideoOnScreen() {
+  if (screen.material.map !== videoTex) {
+    screen.material.map = videoTex;
+    screen.material.needsUpdate = true;
+  }
+}
+video.addEventListener('playing', showVideoOnScreen);
+video.addEventListener('play', showVideoOnScreen);
 screen.position.set(0, screenCenterY, screenZ - CURVE_R);
 scene.add(screen);
 
@@ -594,6 +612,7 @@ renderer.setAnimationLoop(() => {
 });
 
 // debug hook for verification (draw calls / triangles)
+window.__venueLoaded = true;
 window.__venue = {
   renderer, scene, video, rig,
   stats: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
