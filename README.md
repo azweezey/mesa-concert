@@ -43,6 +43,8 @@ Put the new file in `media/` (H.264 + AAC MP4, 16:9) and push. Keep files under 
 
 An inline non-module script shows a gold-bordered box at the top of the screen if a file fails to load or the script hits an error. If the venue hasn't started after 15 seconds, it shows a "Still loading after 15 seconds" message. The page uses plain ES modules plus an import map (supported in Chromium 89+), with no build step. Checked with esbuild: `main.js` and the three.js 0.187.0 files have no syntax newer than Chrome 89.
 
+An inline polyfill (before the modules) adds `roundRect` to `CanvasRenderingContext2D`, `OffscreenCanvasRenderingContext2D` and `Path2D`, plus `Array.prototype.at`, `String.prototype.at`, `Object.hasOwn` and a basic `structuredClone`, for older Quest Browser builds (the label walk-through crashed there with `s.roundRect is not a function`). The venue itself doesn't draw with `roundRect`. Tested in headless Chromium with those APIs deleted before load: no errors.
+
 ## What's placeholder
 
 - The **crowd figures** (9 capsule-and-sphere silhouettes with a small idle bob) are stand-ins marking where other real users will be. They are not people.
