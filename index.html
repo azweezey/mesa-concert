@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa Nights · Concert Venue</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #050814; color: #f5f0e8;
+    font-family: Outfit, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 70%, #142126 0%, #0a1020 45%, #050814 100%); z-index: 10; }
+  #overlay.hidden { display: none; }
+  .card { text-align: center; max-width: 580px; padding: 28px; }
+  h1 { font-family: Cinzel, "Times New Roman", serif; font-weight: 400; font-size: 46px; letter-spacing: 8px;
+    margin: 0 0 4px; color: #f5c56b; }
+  .sub { font-family: "Playfair Display", Georgia, serif; font-style: italic; margin: 0 0 24px; font-size: 22px; color: #f5f0e8; }
+  .row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  button { font-size: 20px; padding: 14px 32px; border: 1px solid #f5c56b; border-radius: 0; cursor: pointer;
+    color: #17100a; font-weight: 600; background: #f5c56b; font-family: inherit; }
+  button.ghost { background: transparent; color: #f5c56b; }
+  button:disabled { opacity: .4; cursor: default; }
+  #status { margin-top: 18px; font-size: 16px; opacity: .85; min-height: 22px; }
+  .help { margin-top: 14px; font-size: 15px; line-height: 1.55; opacity: .75; text-align: left;
+    border-top: 1px solid rgba(245,240,232,.15); padding-top: 14px; }
+  #hud { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: none; gap: 12px; z-index: 5; }
+  #hud.show { display: flex; }
+  #hud button { font-size: 16px; padding: 10px 22px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="overlay">
+  <div class="card">
+    <h1>MESA NIGHTS</h1>
+    <p class="sub">concert venue · v1</p>
+    <div class="row">
+      <button id="enter" disabled>checking…</button>
+      <button id="play" class="ghost">play on desktop</button>
+    </div>
+    <div id="status"></div>
+    <div class="help">
+      <b>move:</b> push the thumbstick forward to aim a teleport arc, release to jump. point at the floor and pull the trigger (or pinch) to teleport there.<br>
+      <b>turn:</b> flick the thumbstick left or right to snap-turn 45°.<br>
+      <b>show:</b> point at the gold play/pause or restart buttons and pull the trigger, or pinch them.<br>
+      on desktop: drag to look around, scroll to zoom, use the buttons above.
+    </div>
+  </div>
+</div>
+<div id="hud">
+  <button id="hudToggle">pause</button>
+  <button id="hudRestart" class="ghost">restart</button>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
